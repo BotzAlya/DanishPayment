@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Touch 'n Go Anime Payment - Danish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff3366;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --anime-bg: #0f3460;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(106, 17, 203, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(37, 117, 252, 0.1) 0%, transparent 20%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .anime-decoration {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .anime-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 100px;
+            color: var(--accent);
+            transform: rotate(-15deg);
+        }
+        
+        .anime-2 {
+            bottom: 15%;
+            right: 7%;
+            font-size: 80px;
+            color: var(--primary);
+            transform: rotate(25deg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 40px;
+            color: var(--accent);
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo h1 span {
+            color: var(--accent);
+            -webkit-text-fill-color: var(--accent);
+        }
+        
+        .developer-info {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .developer-info a {
+            color: var(--accent);
+            text-decoration: none;
+            margin-left: 5px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .payment-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .payment-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-section h2 i {
+            font-size: 32px;
+        }
+        
+        .qr-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .qr-code {
+            width: 250px;
+            height: 250px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 2px dashed #ddd;
+        }
+        
+        .qr-code img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 5px;
+        }
+        
+        .qr-placeholder {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .qr-code::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(106, 17, 203, 0.05) 10px,
+                rgba(106, 17, 203, 0.05) 20px
+            );
+        }
+        
+        .account-info {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: #aaa;
+        }
+        
+        .info-value {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .copy-btn {
+            background: rgba(37, 117, 252, 0.2);
+            border: 1px solid rgba(37, 117, 252, 0.5);
+            color: #fff;
+            border-radius: 5px;
+            padding: 5px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(37, 117, 252, 0.4);
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background: #ff1a53;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+        }
+        
+        .contact-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(37, 117, 252, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .contact-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+        
+        .contact-details p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .footer-highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .anime-character {
+            position: absolute;
+            right: 5%;
+            bottom: 10%;
+            opacity: 0.7;
+            z-index: -1;
+            font-size: 150px;
+            color: var(--primary);
+            transform: rotate(10deg);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .anime-character {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Anime Decorations -->
+    <div class="anime-decoration anime-1">
+        <i class="fas fa-user-ninja"></i>
+    </div>
+    <div class="anime-decoration anime-2">
+        <i class="fas fa-ghost"></i>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Copied to clipboard!</span>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-bolt logo-icon"></i>
+                <h1>DANISH <span>PAYMENT</span></h1>
+            </div>
+            <div class="developer-info">
+                Developed by <a href="https://t.me/@ddnish2" target="_blank">@boyjutawan</a>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <section class="payment-section">
+                <h2><i class="fas fa-qrcode"></i> Touch 'n Go eWallet Payment</h2>
+                
+                <div class="qr-container">
+                    <div class="qr-code">
+                        <!-- QR Code Image -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=TNGTAP2PHONE%3A%2F%2FEWALLET_PAY%3FmerchantId%3DMERCHANT_ID%26paymentId%3D162057453920%26amount%3D&format=png&color=6a11cb&bgcolor=f5f5f5" alt="Touch 'n Go QR Code" id="qr-image">
+                        <div class="qr-placeholder" id="qr-placeholder" style="display: none;">
+                            <i class="fas fa-qrcode" style="font-size: 50px; margin-bottom: 10px; color: #6a11cb;"></i>
+                            <p>QR Code for Touch 'n Go eWallet</p>
+                            <p>Scan to pay</p>
+                        </div>
+                    </div>
+                    <p>Scan this QR code with your Touch 'n Go eWallet app</p>
+                </div>
+                
+                <div class="account-info">
+                    <div class="info-item">
+                        <span class="info-label">Account Name:</span>
+                        <span class="info-value">DANISH</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Touch 'n Go No:</span>
+                        <span class="info-value" id="account-number">162057453920</span>
+                        <button class="copy-btn" onclick="copyToClipboard('account-number')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Payment Type:</span>
+                        <span class="info-value">eWallet Transfer</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value" style="color: #2ecc71;">Active <i class="fas fa-circle" style="font-size: 8px;"></i></span>
+                    </div>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="downloadQR()">
+                        <i class="fas fa-download"></i> Download QR Code
+                    </button>
+                    <button class="btn btn-secondary" onclick="simulatePayment()">
+                        <i class="fas fa-mobile-alt"></i> Simulate Payment
+                    </button>
+                    <button class="btn btn-accent" onclick="openTouchNGo()">
+                        <i class="fas fa-external-link-alt"></i> Open Touch 'n Go
+                    </button>
+                </div>
+            </section>
+            
+            <section class="contact-section">
+                <h2><i class="fas fa-headset"></i> Contact & Support</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Telegram Contact</h3>
+                        <p>For payment confirmation & support</p>
+                        <p style="margin-top: 5px; color: var(--secondary);">
+                            <i class="fab fa-telegram"></i> t.me/@ddnish2
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Developer</h3>
+                        <p>Website developed by</p>
+                        <p style="margin-top: 5px; color: var(--accent);">
+                            <i class="fas fa-code"></i> @boyjutawan
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Payment Instructions</h3>
+                        <p>1. Scan QR code with Touch 'n Go app</p>
+                        <p>2. Enter payment amount</p>
+                        <p>3. Confirm payment</p>
+                    </div>
+                </div>
+                
+                <div class="buttons-container">
+                    <button class="btn btn-primary" onclick="openTelegram()">
+                        <i class="fab fa-telegram"></i> Message on Telegram
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPaymentHistory()">
+                        <i class="fas fa-history"></i> Payment History
+                    </button>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Anime Character -->
+        <div class="anime-character">
+            <i class="fas fa-robot"></i>
+        </div>
+        
+        <footer>
+            <p>© 2023 DANISH PAYMENT - Touch 'n Go eWallet Payment Gateway</p>
+            <p>This website is for demonstration purposes only. All payments are processed through Touch 'n Go eWallet.</p>
+            <p>For issues, contact: <span class="footer-highlight">t.me/@ddnish2</span> | Developer: <span class="footer-highlight">@boyjutawan</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Simulate payment function
+        function simulatePayment() {
+            showNotification("Opening Touch 'n Go payment simulation...");
+            
+            // Simulate payment process
+            setTimeout(() => {
+                showNotification("Payment simulation complete! Check your eWallet.");
+            }, 1500);
+        }
+        
+        // Download QR Code function
+        function downloadQR() {
+            showNotification("Downloading QR code...");
+            
+            // Create a temporary link to download the QR code
+            const qrImage = document.getElementById('qr-image');
+            const link = document.createElement('a');
+            link.href = qrImage.src;
+            link.download = 'Touch-n-Go-QR-DANISH.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            setTimeout(() => {
+                showNotification("QR code downloaded successfully!");
+            }, 1000);
+        }
+        
+        // Open Touch 'n Go app function
+        function openTouchNGo() {
+            showNotification("Redirecting to Touch 'n Go app...");
+            
+            // Attempt to open Touch 'n Go app
+            const tngUrl = "tngd://ewallet/pay?merchantId=MERCHANT_ID&paymentId=162057453920";
+            const tngWebUrl = "https://tngd.my/pay/162057453920";
+            
+            // Try to open app, fallback to website
+            window.location.href = tngUrl;
+            
+            setTimeout(() => {
+                // If app not installed, open web version
+                window.open(tngWebUrl, '_blank');
+            }, 500);
+        }
+        
+        // Copy to clipboard function
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+            
+            // Use the Clipboard API if available
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification("Copied to clipboard: " + text);
+                });
+            } else {
+                // Fallback for older browsers
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showNotification("Copied to clipboard: " + text);
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+        
+        // Show notification function
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.innerText = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Open Telegram function
+        function openTelegram() {
+            showNotification("Opening Telegram...");
+            window.open("https://t.me/ddnish2", '_blank');
+        }
+        
+        // Show payment history (simulated)
+        function showPaymentHistory() {
+            showNotification("Loading payment history...");
+            
+            // Simulate loading payment history
+            setTimeout(() => {
+                showNotification("Payment history loaded (simulated)");
+            }, 1000);
+        }
+        
+        // QR code validation check
+        function checkQRCode() {
+            const qrImage = document.getElementById('qr-image');
+            const qrPlaceholder = document.getElementById('qr-placeholder');
+            
+            qrImage.onload = function() {
+                console.log("QR code loaded successfully");
+            };
+            
+            qrImage.onerror = function() {
+                console.log("QR code failed to load, showing placeholder");
+                qrImage.style.display = 'none';
+                qrPlaceholder.style.display = 'block';
+            };
+        }
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkQRCode();
+            
+            // Add some anime effects to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px) scale(1.02)';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification("Welcome to DANISH Payment Gateway!");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
